@@ -1,5 +1,5 @@
 from threading import Thread
-from tkinter import Canvas, Tk, font
+from tkinter import Canvas, Tk
 
 from pydub import AudioSegment
 from pydub.playback import play
@@ -19,7 +19,6 @@ class Kids:
         self.sounds = sounds.Sounds(audio_library=sounds.PYDUB)
         self.playing = False
         self.c = self.canvas.create_text(x, y, text='')
-        self.counter = 0
 
         def key(event):
             key_press = event.char.lower()
@@ -61,12 +60,7 @@ class Kids:
         return x, y
 
     def get_font(self, canvas):
-        # # Font family debug
-        # families = font.families()
-        # family = families[self.counter % len(families)]
-        # self.counter += 1
-        # print(family)
-        return font.Font(family='Chalkboard', size=int(self.height(canvas) * 0.6))
+        return ('Trebuchet MS', int(self.height(canvas) * 0.6))
 
     def play_thread(self, playlist):
         self.playing = True
